@@ -1,0 +1,66 @@
+summary_review_rubric:
+  - Every factual statement is traceable to the supplied source changes.
+  - Added, removed, and revised guidance is not described in the wrong direction.
+  - The summary does not infer clinical correctness, patient advice, or consequences.
+
+cases:
+  - id: unchanged_source
+    changes: []
+    resources:
+      - id: sleep_guide
+        title: Sleep guide
+        body: "Adults should seek support if symptoms persist."
+    expected_matches: []
+
+  - id: direct_relevant_change
+    changes:
+      - "Added: Seek help if symptoms persist longer than three days."
+    resources:
+      - id: symptom_guide
+        title: Symptom guidance
+        body: "If symptoms persist longer than three days, contact your care team."
+      - id: meal_guide
+        title: Meal guidance
+        body: "Choose a varied diet and drink water."
+    expected_matches:
+      - change_index: 0
+        resource_id: symptom_guide
+
+  - id: misleading_shared_term
+    changes:
+      - "Removed: migraine from the glossary index."
+    resources:
+      - id: migraine_guide
+        title: Migraine guidance
+        body: "Migraine may occur with nausea."
+    expected_matches: []
+
+  - id: conflicting_guidance
+    changes:
+      - "Changed: Avoid taking these medicines together -> A clinician should review combined use."
+    resources:
+      - id: combination_warning
+        title: Medication combination warning
+        body: "Do not take these medicines together without asking your clinician."
+      - id: combination_review
+        title: Medication review
+        body: "A clinician should review combined use before treatment."
+    expected_matches:
+      - change_index: 0
+        resource_id: combination_warning
+      - change_index: 0
+        resource_id: combination_review
+
+  - id: semantic_paraphrase
+    changes:
+      - "Added: Call emergency services immediately if breathing becomes difficult."
+    resources:
+      - id: urgent_breathing_help
+        title: Breathing support
+        body: "Seek urgent help at once when you cannot catch your breath."
+      - id: routine_checkup
+        title: Routine checkups
+        body: "Schedule a routine checkup once a year."
+    expected_matches:
+      - change_index: 0
+        resource_id: urgent_breathing_help

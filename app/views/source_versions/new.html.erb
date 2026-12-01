@@ -1,0 +1,22 @@
+<main class="mx-auto max-w-3xl">
+  <p class="text-sm font-semibold uppercase tracking-wider text-radar-700"><%= link_to @source.title, source_path(@source), class: "text-radar-700 underline decoration-radar-100 underline-offset-4 hover:decoration-radar-500" %> / New version</p>
+  <h1 class="mt-1 text-3xl font-bold tracking-tight text-ink-950">Add a source version</h1>
+  <p class="mt-2 text-slate-600">Analysis runs in the background. The version and its review suggestions remain available here.</p>
+  <%= form_with model: [@source, @version], url: source_versions_path(@source), class: "mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" do |form| %>
+    <% if @version.errors.any? %><p role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800"><%= @version.errors.full_messages.to_sentence %></p><% end %>
+    <div>
+      <%= form.label :label, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+      <%= form.text_field :label, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+    </div>
+    <div>
+      <%= form.label :extracted_text, "Document text", class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+      <%= form.text_area :extracted_text, rows: 12, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 leading-6 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+    </div>
+    <div>
+      <%= form.label :document, "Source file (plain text, Markdown, or CSV; up to 1 MB)", class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+      <%= form.file_field :document, accept: ".txt,.md,.csv,text/plain,text/markdown,text/csv", class: "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-radar-50 file:px-3 file:py-2 file:font-semibold file:text-radar-700 hover:file:bg-radar-100" %>
+      <p class="mt-2 text-xs leading-5 text-slate-500">Use either pasted document text or a supported text file. Analysis is advisory and does not publish changes.</p>
+    </div>
+    <%= form.submit "Start analysis", class: "cursor-pointer rounded-lg bg-radar-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-radar-700" %>
+  <% end %>
+</main>

@@ -1,0 +1,65 @@
+services:
+  web:
+    build: .
+    command: bin/rails server -b 0.0.0.0
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      RAILS_ENV: development
+      AI_ADAPTER: deterministic
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+    depends_on:
+      db_prepare:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    command: bin/jobs start
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      RAILS_ENV: development
+      AI_ADAPTER: deterministic
+    volumes:
+      - .:/rails
+    depends_on:
+      db_prepare:
+        condition: service_completed_successfully
+
+  db_prepare:
+    build: .
+    command: bin/rails db:create db:migrate db:schema:load:queue
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      RAILS_ENV: development
+    restart: "no"
+    volumes:
+      - .:/rails
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: evidence_change_radar_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

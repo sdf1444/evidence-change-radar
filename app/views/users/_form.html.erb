@@ -1,0 +1,24 @@
+<%= form_with model: user, class: "space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" do |form| %>
+  <% if user.errors.any? %><p role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800"><%= user.errors.full_messages.to_sentence %></p><% end %>
+  <div>
+    <%= form.label :name, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.text_field :name, required: true, autocomplete: "name", class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :email, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.email_field :email, required: true, autocomplete: "email", class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :role, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.select :role, User.roles.keys.map { |role| [ role.humanize, role ] }, { required: true }, class: "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :password, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.password_field :password, required: user.new_record?, autocomplete: "new-password", class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :password_confirmation, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.password_field :password_confirmation, required: user.new_record?, autocomplete: "new-password", class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <%= form.submit class: "cursor-pointer rounded-lg bg-radar-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-radar-700" %>
+<% end %>

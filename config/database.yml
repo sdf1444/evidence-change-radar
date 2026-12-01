@@ -1,0 +1,36 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  username: <%= ENV.fetch("DATABASE_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", "postgres") %>
+
+development:
+  primary:
+    <<: *default
+    database: evidence_change_radar_development
+  queue:
+    <<: *default
+    database: evidence_change_radar_development_queue
+    migrations_paths: db/queue_migrate
+
+test:
+  primary:
+    <<: *default
+    database: evidence_change_radar_test
+  queue:
+    <<: *default
+    database: evidence_change_radar_test_queue
+    migrations_paths: db/queue_migrate
+
+production:
+  primary: &production
+    <<: *default
+    database: evidence_change_radar_production
+    username: <%= ENV.fetch("DATABASE_USERNAME", "evidence_change_radar") %>
+    password: <%= ENV["EVIDENCE_CHANGE_RADAR_DATABASE_PASSWORD"] %>
+  queue:
+    <<: *production
+    database: evidence_change_radar_production_queue
+    migrations_paths: db/queue_migrate

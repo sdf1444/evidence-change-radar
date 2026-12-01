@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-radar-50: #effaf8;
+  --color-radar-100: #d7f2ed;
+  --color-radar-500: #158a7c;
+  --color-radar-600: #117467;
+  --color-radar-700: #105d56;
+  --color-ink-950: #142b3b;
+}

@@ -1,0 +1,24 @@
+<%= form_with model: resource, class: "space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" do |form| %>
+  <% if resource.errors.any? %><p role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800"><%= resource.errors.full_messages.to_sentence %></p><% end %>
+  <div>
+    <%= form.label :title, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.text_field :title, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :slug, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.text_field :slug, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :body, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.text_area :body, rows: 14, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 leading-6 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :published_url, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.url_field :published_url, class: "block w-full rounded-lg border border-slate-300 px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <div>
+    <%= form.label :status, class: "mb-1.5 block text-sm font-semibold text-slate-700" %>
+    <%= form.select :status, Resource.statuses.keys, {}, class: "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 shadow-sm focus:border-radar-500 focus:outline-none focus:ring-2 focus:ring-radar-100" %>
+  </div>
+  <%= form.submit class: "cursor-pointer rounded-lg bg-radar-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-radar-700" %>
+<% end %>
