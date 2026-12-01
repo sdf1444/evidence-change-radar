@@ -18,6 +18,6 @@ class CreateActiveStorage < ActiveRecord::Migration[8.1]
       t.references :blob, null: false, foreign_key: { to_table: :active_storage_blobs }
       t.datetime :created_at, null: false
     end
-    add_index :active_storage_attachments, [:record_type, :record_id, :name, :blob_id], unique: true, name: "index_active_storage_attachments_uniqueness"
+    add_index :active_storage_attachments, [ :record_type, :record_id, :name, :blob_id ], unique: true, name: "index_active_storage_attachments_uniqueness"
   end
 end
