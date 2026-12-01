@@ -6,6 +6,15 @@ This guide covers using the application. For installation, configuration, and pr
 
 Sign in with the account provided by your administrator. Use **Sign out** in the top navigation to end your session; you will be returned to the sign-in page.
 
+For a locally seeded demo, use one of these accounts:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@example.test` | The value of `ADMIN_PASSWORD` used when seeding |
+| Editor | `editor@example.test` | The value of `SEED_PASSWORD` used when seeding |
+
+These are synthetic local accounts, not production credentials. The app does not set a default password; configure both environment variables before running the seed task as described in [README.md](README.md). No reviewer account is seeded by default.
+
 | Role | Main capabilities |
 | --- | --- |
 | Reviewer | View the review queue and record suggestion decisions |
